@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { evaluateGames, deepen, loadStore } from './lib/evaluate.mjs';
 import { buildAnalysis } from './lib/grade-games.mjs';
+import { buildReport } from './lib/report.mjs';
 
 const args = new Map();
 for (let i = 2; i < process.argv.length; i++) {
@@ -33,6 +34,15 @@ if (!main.finished) {
   process.exit(0);
 }
 
+if (!args.has('deep')) {
+  const analysis = await buildAnalysis({ evalsFile, gamesFile, outFile: 'data/analysis.json' });
+  await buildReport({});
+  const avg = analysis.games.reduce((s, g) => s + g.accuracy, 0) / analysis.games.length;
+  console.log(`graded ${analysis.games.length} games at depth ${depth}, mean accuracy ${avg.toFixed(1)}`);
+  console.log('deep pass skipped, run with --deep to re-check the positions that decide the grades');
+  process.exit(0);
+}
+
 console.log(`deep pass: depth ${deepDepth}`);
 const deep = await deepen({ outFile: evalsFile, depth, deepDepth, multipv: 3, deadline });
 const after = await loadStore(evalsFile);
@@ -46,5 +56,6 @@ if (!deep.finished) {
 }
 
 const analysis = await buildAnalysis({ evalsFile, gamesFile, outFile: 'data/analysis.json' });
+await buildReport({});
 const avg = analysis.games.reduce((s, g) => s + g.accuracy, 0) / analysis.games.length;
 console.log(`graded ${analysis.games.length} games, mean accuracy ${avg.toFixed(1)} -> data/analysis.json`);

@@ -104,7 +104,8 @@ const server = createServer(async (req, res) => {
   if (path === '/api/analyze' && req.method === 'POST') {
     if (job && !job.done) return sendJson(res, { started: false, reason: 'already running' }, 409);
     job = { lines: [], done: false, started: new Date().toISOString(), subs: new Set() };
-    const child = spawn(process.execPath, ['analyze.mjs', '--deadline', '7200'], { cwd: root });
+    const deep = url.searchParams.get('deep') === '1';
+    const child = spawn(process.execPath, ['analyze.mjs', '--deadline', '7200', ...(deep ? ['--deep'] : [])], { cwd: root });
     const push = (line) => {
       job.lines.push(line);
       for (const sub of job.subs) sub.write(`data: ${JSON.stringify({ line })}\n\n`);

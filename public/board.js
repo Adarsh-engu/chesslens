@@ -15,29 +15,33 @@ export async function loadPieces() {
 export function boardSvg(fen, opts = {}) {
   const size = opts.size || 480;
   const sq = size / 8;
+  const m = Math.round(size * 0.035);
+  const total = size + m * 2;
   const light = '#e9dcc6';
   const dark = '#a87a5b';
   const flip = Boolean(opts.flip);
   const rows = fen.split(' ')[0].split('/');
   const hl = new Set(opts.highlight || []);
-  let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">`;
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${total}" height="${total}">`;
+  out += `<rect width="${total}" height="${total}" fill="none"/>`;
   for (let r = 0; r < 8; r++) {
     for (let f = 0; f < 8; f++) {
       const file = flip ? 7 - f : f;
       const rank = flip ? r : 7 - r;
       const isLight = (file + rank) % 2 === 1;
-      out += `<rect x="${f * sq}" y="${r * sq}" width="${sq}" height="${sq}" fill="${isLight ? light : dark}"/>`;
+      out += `<rect x="${m + f * sq}" y="${m + r * sq}" width="${sq}" height="${sq}" fill="${isLight ? light : dark}"/>`;
       const square = FILES[file] + (rank + 1);
-      if (hl.has(square)) out += `<rect x="${f * sq}" y="${r * sq}" width="${sq}" height="${sq}" fill="#f2c14e" opacity="0.42"/>`;
+      if (hl.has(square)) out += `<rect x="${m + f * sq}" y="${m + r * sq}" width="${sq}" height="${sq}" fill="#f2c14e" opacity="0.42"/>`;
     }
   }
+  const label = 'font-family="ui-sans-serif,system-ui,sans-serif" font-size="' + (m * 0.62).toFixed(1) + '" fill="#8b7d6d" text-anchor="middle"';
   for (let f = 0; f < 8; f++) {
     const file = flip ? 7 - f : f;
-    out += `<text x="${f * sq + sq * 0.05}" y="${size - sq * 0.07}" font-family="ui-sans-serif,system-ui,sans-serif" font-size="${sq * 0.18}" fill="${file % 2 === 0 ? dark : light}">${FILES[file]}</text>`;
+    out += `<text x="${m + f * sq + sq / 2}" y="${m + size + m * 0.72}" ${label}>${FILES[file]}</text>`;
   }
   for (let r = 0; r < 8; r++) {
     const rank = flip ? r : 7 - r;
-    out += `<text x="${size - sq * 0.19}" y="${r * sq + sq * 0.25}" font-family="ui-sans-serif,system-ui,sans-serif" font-size="${sq * 0.18}" fill="${rank % 2 === 0 ? dark : light}">${rank + 1}</text>`;
+    out += `<text x="${m * 0.5}" y="${m + r * sq + sq / 2 + m * 0.22}" ${label}>${rank + 1}</text>`;
   }
   for (let r = 0; r < 8; r++) {
     let file = 0;
@@ -47,7 +51,7 @@ export function boardSvg(fen, opts = {}) {
       const rank = 7 - r;
       const df = flip ? 7 - file : file;
       const dr = flip ? 7 - r : r;
-      out += `<g transform="translate(${df * sq + sq * 0.04},${dr * sq + sq * 0.04}) scale(${(sq * 0.92) / 45})">${pieces[name] || ''}</g>`;
+      out += `<g transform="translate(${m + df * sq + sq * 0.04},${m + dr * sq + sq * 0.04}) scale(${(sq * 0.92) / 45})">${pieces[name] || ''}</g>`;
       file++;
     }
   }
@@ -55,7 +59,7 @@ export function boardSvg(fen, opts = {}) {
     const pt = (s) => {
       const f = FILES.indexOf(s[0]);
       const rk = Number(s[1]) - 1;
-      return [ (flip ? 7 - f : f) * sq + sq / 2, (flip ? rk : 7 - rk) * sq + sq / 2 ];
+      return [ m + (flip ? 7 - f : f) * sq + sq / 2, m + (flip ? rk : 7 - rk) * sq + sq / 2 ];
     };
     const [x1, y1] = pt(opts.arrow[0]);
     const [x2, y2] = pt(opts.arrow[1]);

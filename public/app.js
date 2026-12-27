@@ -60,6 +60,7 @@ function showProfile() {
       <div class="row">
         <button class="btn" id="refresh">Refresh games</button>
         <button class="btn primary" id="analyse">Analyse</button>
+        <button class="btn" id="analyse-deep" title="re-check the moves that decide a grade, slower">Deep check</button>
       </div>
     </div>
     <div id="job" class="card" style="display:none;margin-bottom:12px">
@@ -94,6 +95,16 @@ function showProfile() {
         <p class="small dim" style="margin:0">Openings: ${r.firstMoves.slice(0, 3).map((m) => `${m.color === 'w' ? 'as white' : 'as black'} ${esc(m.firstMove)} ${m.record}`).join(' · ')}</p>
       </div>
     </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3 style="margin-bottom:8px">Openings as white</h3>
+        ${r.openings.white.slice(0, 5).map((o) => `<div class="spread small" style="padding:3px 0"><span>${esc(o.opening)}</span><span class="dim">${o.record} · ${pct(o.score)} · acc ${fmt(o.accuracy)}</span></div>`).join('')}
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Openings as black</h3>
+        ${r.openings.black.slice(0, 5).map((o) => `<div class="spread small" style="padding:3px 0"><span>${esc(o.opening)}</span><span class="dim">${o.record} · ${pct(o.score)} · acc ${fmt(o.accuracy)}</span></div>`).join('')}
+      </div>
+    </div>
     <div class="card" style="margin-top:12px">
       <div class="spread" style="margin-bottom:8px"><h3>Recent games</h3><a class="small dim" href="#/games">all games</a></div>
       ${gameTable(p.games.slice().sort((a, b) => b.endTime - a.endTime).slice(0, 8), p.analysed)}
@@ -106,7 +117,8 @@ function showProfile() {
     await fetch('/api/refresh', { method: 'POST' });
     location.reload();
   };
-  document.getElementById('analyse').onclick = () => startAnalysis();
+  document.getElementById('analyse').onclick = () => startAnalysis(false);
+  document.getElementById('analyse-deep').onclick = () => startAnalysis(true);
   view.querySelectorAll('tr.game').forEach((tr) => (tr.onclick = () => (location.hash = `#/game/${tr.dataset.id}`)));
 }
 
@@ -142,13 +154,13 @@ function showGames() {
   view.querySelectorAll('tr.game').forEach((tr) => (tr.onclick = () => (location.hash = `#/game/${tr.dataset.id}`)));
 }
 
-async function startAnalysis() {
+async function startAnalysis(deep = false) {
   const box = document.getElementById('job');
   const line = document.getElementById('jobline');
   const bar = document.getElementById('jobbar');
   const pctEl = document.getElementById('jobpct');
   box.style.display = 'block';
-  const res = await fetch('/api/analyze', { method: 'POST' });
+  const res = await fetch(`/api/analyze${deep ? '?deep=1' : ''}`, { method: 'POST' });
   const body = await res.json();
   if (!body.started) {
     line.textContent = 'analysis already running';

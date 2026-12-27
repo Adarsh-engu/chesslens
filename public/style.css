@@ -97,10 +97,11 @@ tr.game:hover td { background: var(--panel-2); }
 
 .board-area { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
 .board-area > * { min-width: 0; }
-.board-wrap { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: stretch; }
-.eval-bar { background: #2a2320; border-radius: 5px; overflow: hidden; position: relative; box-shadow: inset 0 0 0 1px #3a322c; }
+.board-wrap { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: start; }
+.eval-bar { background: #2a2320; border-radius: 5px; overflow: hidden; position: relative; box-shadow: inset 0 0 0 1px #3a322c; align-self: stretch; }
 .eval-bar > i { position: absolute; left: 0; right: 0; bottom: 0; background: #e7ddcf; transition: height 0.18s ease; }
-.board-holder { border-radius: 10px; overflow: hidden; max-width: 620px; }
+.board-holder { border-radius: 10px; overflow: hidden; max-width: 620px; aspect-ratio: 1 / 1; line-height: 0; }
+.board-holder svg { width: 100%; height: 100%; display: block; }
 .board-area > div:first-child { max-width: 620px; }
 .board-holder svg { display: block; width: 100%; height: auto; }
 
