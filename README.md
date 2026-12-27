@@ -115,6 +115,24 @@ public/              the app
 pdf/build.mjs        the case study generator
 ```
 
+## Licence
+
+The app's own code is not licensed for reuse yet; it is here to read. Three other things
+ship in this repo and each keeps its own licence.
+
+**Stockfish is GPLv3.** That covers both the native build `npm run setup` downloads and the
+WebAssembly build committed in `engine/wasm/`. The full licence text is in
+`engine/wasm/GPL.txt`. Corresponding source is at
+[official-stockfish/Stockfish](https://github.com/official-stockfish/Stockfish) for the
+native engine, and at [niklasf/stockfish.wasm](https://github.com/niklasf/stockfish.wasm)
+for the WebAssembly build, which Niklas Fiekas compiled with Emscripten. The engine runs as
+a separate process or a separate worker script, so the app's own files do not link against
+it; if you redistribute this repo, ship the GPL text and a pointer to that source with it.
+
+**chess.js is BSD 2-clause.** The notice is in `vendor/chess.js.LICENSE`.
+
+**The piece images are CC BY-SA 3.0**, the cburnett set by Colin M.L. Burnett.
+
 ## Credits
 
 Stockfish is GPLv3, chess.js is BSD, the piece images are the cburnett set by Colin M.L.
