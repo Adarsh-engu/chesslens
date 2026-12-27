@@ -50,12 +50,7 @@ function showProfile() {
     <div class="topline">
       <div>
         <h1>${esc(p.player.username)}</h1>
-        <div class="row dim small" style="margin-top:4px">
-          <span>rapid ${rapid.last?.rating ?? '-'}</span><span>·</span>
-          <span>best ${rapid.best?.rating ?? '-'}</span><span>·</span>
-          <span>${record}</span><span>·</span>
-          <span>${p.games.length} games pulled, ${analysed} rapid games analysed</span>
-        </div>
+        <div class="dim small" style="margin-top:4px">rapid ${rapid.last?.rating ?? '-'} &middot; best ${rapid.best?.rating ?? '-'} &middot; ${record} &middot; ${p.games.length} games pulled, ${analysed} rapid games analysed</div>
       </div>
       <div class="row">
         <button class="btn" id="refresh">Refresh games</button>
