@@ -3,3 +3,5 @@ data/cache/
 data/evals.json
 *.log
 .DS_Store
+pdf/case-study.html
+pdf/case-study.pdf

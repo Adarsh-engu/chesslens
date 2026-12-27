@@ -4,9 +4,9 @@
   "engine": "Stockfish 19",
   "depth": 14,
   "deepDepth": 20,
-  "generatedAt": "2026-12-27T15:47:18.431Z",
-  "gamesAnalysed": 32,
-  "gamesGraded": 29,
+  "generatedAt": "2026-12-27T15:58:28.465Z",
+  "gamesAnalysed": 33,
+  "gamesGraded": 30,
   "gamesTooShort": 3,
   "shortGames": [
    {
@@ -30,51 +30,51 @@
   ],
   "firstGame": "2021-05-25",
   "lastGame": "2026-12-27",
-  "positionsSearched": 3096,
-  "movesGraded": 889,
+  "positionsSearched": 3207,
+  "movesGraded": 918,
   "ratingRange": [
    509,
    857
   ]
  },
  "overall": {
-  "record": "20-11-1",
-  "accuracy": 78.8,
+  "record": "21-11-1",
+  "accuracy": 78.5,
   "accuracyMedian": 78.8,
   "counts": {
-   "best": 587,
-   "good": 104,
-   "inaccuracy": 79,
+   "best": 609,
+   "good": 107,
+   "inaccuracy": 80,
    "mistake": 55,
-   "blunder": 57,
+   "blunder": 60,
    "forced": 7
   },
-  "blundersPer100": 6.4,
-  "mistakesPer100": 6.2,
-  "inaccuraciesPer100": 8.9
+  "blundersPer100": 6.5,
+  "mistakesPer100": 6,
+  "inaccuraciesPer100": 8.7
  },
  "byPhase": {
   "opening": {
-   "moves": 290,
-   "accuracy": 77.5,
-   "best": 166,
-   "good": 56,
-   "inaccuracy": 36,
+   "moves": 300,
+   "accuracy": 77.8,
+   "best": 171,
+   "good": 59,
+   "inaccuracy": 37,
    "mistake": 20,
-   "blunder": 12,
-   "blundersPer100": 4.1,
+   "blunder": 13,
+   "blundersPer100": 4.3,
    "errorsPer100": 11
   },
   "middlegame": {
-   "moves": 507,
-   "accuracy": 73.1,
-   "best": 339,
+   "moves": 526,
+   "accuracy": 72.8,
+   "best": 356,
    "good": 48,
    "inaccuracy": 38,
    "mistake": 33,
-   "blunder": 43,
-   "blundersPer100": 8.5,
-   "errorsPer100": 15
+   "blunder": 45,
+   "blundersPer100": 8.6,
+   "errorsPer100": 14.8
   },
   "endgame": {
    "moves": 92,
@@ -99,12 +99,12 @@
    "mistakes": 29
   },
   "b": {
-   "games": 12,
-   "record": "5-6-1",
-   "score": 45.8,
-   "accuracy": 85,
-   "blundersPer100": 8.2,
-   "blunders": 30,
+   "games": 13,
+   "record": "6-6-1",
+   "score": 50,
+   "accuracy": 85.2,
+   "blundersPer100": 8.3,
+   "blunders": 33,
    "mistakes": 26
   }
  },
@@ -119,11 +119,11 @@
   },
   "weaker": {
    "label": "opponent rated at or below him",
-   "games": 19,
-   "record": "18-1-0",
-   "accuracy": 82.6,
-   "blundersPer100": 4.8,
-   "avgRatingGap": 77
+   "games": 20,
+   "record": "19-1-0",
+   "accuracy": 82,
+   "blundersPer100": 5,
+   "avgRatingGap": 81
   }
  },
  "openings": {
@@ -263,6 +263,18 @@
   ],
   "black": [
    {
+    "opening": "Sicilian Defense",
+    "eco": "B20",
+    "games": 3,
+    "record": "2-1-0",
+    "score": 66.7,
+    "accuracy": 72.5,
+    "avgOpponent": 683,
+    "avgFirstError": 5,
+    "blunders": 7,
+    "smallSample": false
+   },
+   {
     "opening": "Closed Sicilian",
     "eco": "B23",
     "games": 3,
@@ -296,18 +308,6 @@
     "avgOpponent": 526,
     "avgFirstError": 4,
     "blunders": 9,
-    "smallSample": true
-   },
-   {
-    "opening": "Sicilian Defense",
-    "eco": "B20",
-    "games": 2,
-    "record": "1-1-0",
-    "score": 50,
-    "accuracy": 73.2,
-    "avgOpponent": 673,
-    "avgFirstError": 4,
-    "blunders": 4,
     "smallSample": true
    },
    {
@@ -348,16 +348,378 @@
    }
   ]
  },
+ "patternExamples": {
+  "positional slip": [
+   {
+    "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-25",
+    "color": "w",
+    "moveNumber": 3,
+    "san": "e3",
+    "best": {
+     "uci": "e2e4",
+     "san": "e4",
+     "cp": 119,
+     "pv": [
+      "e2e4",
+      "b8c6",
+      "f1c4",
+      "f8c5",
+      "f3h4",
+      "g7g6",
+      "e1g1",
+      "d7d6",
+      "a2a4",
+      "c6d4",
+      "c3e2",
+      "c8g4"
+     ]
+    },
+    "fen": "rnbqkbnr/pppp2pp/5p2/4p3/8/2N2N2/PPPPPPPP/R1BQKB1R w KQkq - 0 3",
+    "drop": 14.2,
+    "label": "mistake"
+   },
+   {
+    "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-25",
+    "color": "w",
+    "moveNumber": 5,
+    "san": "b3",
+    "best": {
+     "uci": "e3e4",
+     "san": "e4",
+     "cp": 139,
+     "pv": [
+      "e3e4",
+      "d7d5",
+      "d3d4",
+      "f8b4",
+      "a2a3",
+      "b4c3",
+      "b2c3",
+      "d5e4",
+      "f3d2",
+      "c8f5",
+      "d4e5",
+      "g8h6"
+     ]
+    },
+    "fen": "rnbqkbnr/pp1p3p/2p2p2/4p1p1/8/2NPPN2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+    "drop": 13.5,
+    "label": "mistake"
+   }
+  ],
+  "missed a capture": [
+   {
+    "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-25",
+    "color": "w",
+    "moveNumber": 4,
+    "san": "d3",
+    "best": {
+     "uci": "f3e5",
+     "san": "Nxe5",
+     "cp": 604,
+     "pv": [
+      "f3e5",
+      "h7h5",
+      "e5g6",
+      "h8h6",
+      "g6f8",
+      "d7d5",
+      "h2h4",
+      "b8c6",
+      "h4g5",
+      "f6g5",
+      "h1h5",
+      "c8f5"
+     ]
+    },
+    "fen": "rnbqkbnr/pppp3p/5p2/4p1p1/8/2N1PN2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+    "drop": 40.1,
+    "label": "blunder"
+   },
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 10,
+    "san": "g5",
+    "best": {
+     "uci": "c5f2",
+     "san": "Bxf2+",
+     "cp": 558,
+     "pv": [
+      "c5f2",
+      "g1g2",
+      "f2e1",
+      "d1e1",
+      "e8g8",
+      "e5f3",
+      "b6d8",
+      "e1f2",
+      "a6c7",
+      "a2a4",
+      "f8e8",
+      "b1a3"
+     ]
+    },
+    "fen": "r1b1k2r/pp4pp/nqp2p2/2bnN3/1PB5/2P3P1/P2P1P1P/RNBQR1K1 b kq - 2 10",
+    "drop": 86.1,
+    "label": "blunder"
+   }
+  ],
+  "hanging piece": [
+   {
+    "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-25",
+    "color": "w",
+    "moveNumber": 13,
+    "san": "Nxc5",
+    "best": {
+     "uci": "c2c3",
+     "san": "c3",
+     "cp": 126,
+     "pv": [
+      "c2c3",
+      "b4c6",
+      "d2c1",
+      "e8f7",
+      "c1a3",
+      "f7g7",
+      "a3c5",
+      "f8c5",
+      "a4c5",
+      "d5d4",
+      "e3d4",
+      "e5d4"
+     ]
+    },
+    "fen": "r1bqkbnr/8/5p2/p1ppp1pp/Nn6/1P1PPNPP/2PBBP2/R2QK2R w KQkq - 0 13",
+    "drop": 31.2,
+    "label": "blunder"
+   },
+   {
+    "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-25",
+    "color": "w",
+    "moveNumber": 14,
+    "san": "Nxg5",
+    "best": {
+     "uci": "c2c3",
+     "san": "c3",
+     "cp": -231,
+     "pv": [
+      "c2c3",
+      "b4c6",
+      "b3b4",
+      "c5d6",
+      "e3e4",
+      "c8e6",
+      "e4d5",
+      "e6d5",
+      "c3c4",
+      "d5f7",
+      "c4c5",
+      "d6e7"
+     ]
+    },
+    "fen": "r1bqk1nr/8/5p2/p1bpp1pp/1n6/1P1PPNPP/2PBBP2/R2QK2R w KQkq - 0 14",
+    "drop": 19,
+    "label": "mistake"
+   }
+  ],
+  "dropped a pawn": [
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 4,
+    "san": "Nxd5",
+    "best": {
+     "uci": "d8d5",
+     "san": "Qxd5",
+     "cp": 54,
+     "pv": [
+      "d8d5",
+      "d2d4",
+      "b8c6",
+      "f1e2",
+      "e5e4",
+      "f3d2",
+      "e4e3",
+      "d2f3",
+      "e3f2",
+      "e1f2",
+      "f8d6",
+      "c3c4"
+     ]
+    },
+    "fen": "rnbqkb1r/ppp2ppp/5n2/3Pp3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 2 4",
+    "drop": 9.8,
+    "label": "inaccuracy"
+   },
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 5,
+    "san": "c6",
+    "best": {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "cp": -19,
+     "pv": [
+      "b8c6",
+      "e1g1",
+      "f8e7",
+      "f1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "d2d4",
+      "e5d4",
+      "g2g4",
+      "h5g6",
+      "f3d4"
+     ]
+    },
+    "fen": "rnbqkb1r/ppp2ppp/8/3np3/2B5/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 1 5",
+    "drop": 5.3,
+    "label": "inaccuracy"
+   }
+  ],
+  "lost an exchange or piece to a tactic": [
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 13,
+    "san": "Ne7",
+    "best": {
+     "uci": "c5e7",
+     "san": "Be7",
+     "cp": 562,
+     "pv": [
+      "c5e7",
+      "c4b6",
+      "a7b6",
+      "b4b5",
+      "a6c7",
+      "b5c6",
+      "b7c6",
+      "d3h7",
+      "e8d7",
+      "h7c2",
+      "e7d6",
+      "a2a4"
+     ]
+    },
+    "fen": "r3kr2/pp5p/nqp2p2/2bn2p1/1PN3b1/2PB2P1/P2P1P1P/RNB1R1K1 b q - 3 13",
+    "drop": 6.8,
+    "label": "inaccuracy"
+   },
+   {
+    "game": "3cfa8de0-0119-11f2-a6ce-354c9f01000f",
+    "date": "2026-12-26",
+    "color": "w",
+    "moveNumber": 14,
+    "san": "Qb3",
+    "best": {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "cp": -462,
+     "pv": [
+      "f1c4",
+      "b4d5",
+      "c4d5",
+      "e6d5",
+      "e5f3",
+      "f8e8",
+      "e1d2",
+      "d5a5",
+      "d2c1",
+      "c8e6",
+      "a2a4",
+      "a8d8"
+     ]
+    },
+    "fen": "r1b2rk1/ppp3pp/4qp2/4N3/1n1P4/8/PP3PPP/R2QKB1R w KQ - 0 14",
+    "drop": 8.6,
+    "label": "inaccuracy"
+   }
+  ],
+  "walked into mate": [
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 45,
+    "san": "Kd7",
+    "best": {
+     "uci": "b2f2",
+     "san": "Rf2+",
+     "cp": 0,
+     "pv": [
+      "b2f2",
+      "f5g5",
+      "b3c3",
+      "c7c8r",
+      "c3c8",
+      "g8c8",
+      "g4g3",
+      "g5h4",
+      "g3g2",
+      "c8g8",
+      "e7f6",
+      "h4h3"
+     ]
+    },
+    "fen": "6R1/2P1k3/8/5K2/6p1/1r6/1r6/8 b - - 0 45",
+    "drop": 50,
+    "label": "blunder"
+   },
+   {
+    "game": "d733927d-bddf-11eb-a3bf-09ff3c010001",
+    "date": "2021-05-26",
+    "color": "b",
+    "moveNumber": 47,
+    "san": "Rb1",
+    "best": {
+     "uci": "b3b5",
+     "san": "Rb5+",
+     "cp": -755,
+     "pv": [
+      "b3b5",
+      "f5g6",
+      "b5b6",
+      "g6f7",
+      "b2b4",
+      "g4b4",
+      "b6b4",
+      "c8f8",
+      "d6e5",
+      "f8b4",
+      "e5f5",
+      "b4h4"
+     ]
+    },
+    "fen": "2Q5/8/3k4/5K2/6R1/1r6/1r6/8 b - - 0 47",
+    "drop": 5.8,
+    "label": "inaccuracy"
+   }
+  ]
+ },
  "patterns": {
   "counts": {
-   "positional slip": 124,
+   "positional slip": 126,
    "missed a capture": 25,
    "hanging piece": 18,
    "dropped a pawn": 22,
    "lost an exchange or piece to a tactic": 5,
-   "walked into mate": 2
+   "walked into mate": 4
   },
-  "errors": 191,
+  "errors": 195,
   "examples": [
    {
     "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
@@ -853,12 +1215,130 @@
   ]
  },
  "timeUse": {
-  "avgClockAtBlunder": 437,
-  "avgClockAtBest": 437,
+  "avgClockAtBlunder": 432,
+  "avgClockAtBest": 436,
   "movesUnder30s": 0,
   "blundersUnder30s": 0
  },
  "worst": [
+  {
+   "game": "573f790f-020b-11f2-9b36-feb61c01000f",
+   "url": "https://www.chess.com/game/live/190981655500",
+   "date": "2026-12-27",
+   "color": "b",
+   "opponent": {
+    "username": "marCxdx",
+    "rating": 703
+   },
+   "moveNumber": 26,
+   "san": "Rxd3",
+   "playedUci": "d8d3",
+   "best": {
+    "uci": "c8g4",
+    "san": "Bxg4",
+    "cp": 9920,
+    "pv": [
+     "c8g4",
+     "e1e4",
+     "g3d3",
+     "f1g1",
+     "d3g3",
+     "g1f1",
+     "g4h3",
+     "f1e2",
+     "g3g2",
+     "e2e3",
+     "g2d2",
+     "e3f3"
+    ]
+   },
+   "evalBefore": 9920,
+   "evalAfter": -9970,
+   "drop": 100,
+   "fen": "r1br2k1/1p3p2/p1n4p/2p5/6Pp/NP1N2q1/P7/Q3RK2 b - - 3 26",
+   "phase": "middlegame",
+   "tags": [
+    "walked into mate"
+   ],
+   "lines": [
+    {
+     "uci": "c8g4",
+     "san": "Bxg4",
+     "cp": 9920,
+     "pv": [
+      "c8g4",
+      "e1e4",
+      "g3d3",
+      "f1g1",
+      "d3g3",
+      "g1f1",
+      "g4h3",
+      "f1e2"
+     ],
+     "pvSan": [
+      "Bxg4",
+      "Re4",
+      "Qxd3+",
+      "Kg1",
+      "Qg3+",
+      "Kf1",
+      "Bh3+",
+      "Ke2"
+     ]
+    },
+    {
+     "uci": "g3d3",
+     "san": "Qxd3+",
+     "cp": 9900,
+     "pv": [
+      "g3d3",
+      "e1e2",
+      "c8g4",
+      "a1e1",
+      "c6d4",
+      "e1f2",
+      "d4e2",
+      "a3c4"
+     ],
+     "pvSan": [
+      "Qxd3+",
+      "Re2",
+      "Bxg4",
+      "Qe1",
+      "Nd4",
+      "Qf2",
+      "Nxe2",
+      "Nc4"
+     ]
+    },
+    {
+     "uci": "g3h3",
+     "san": "Qh3+",
+     "cp": 9880,
+     "pv": [
+      "g3h3",
+      "f1g1",
+      "h3g3",
+      "g1h1",
+      "c8g4",
+      "e1e3",
+      "g3e3",
+      "a1g1"
+     ],
+     "pvSan": [
+      "Qh3+",
+      "Kg1",
+      "Qg3+",
+      "Kh1",
+      "Bxg4",
+      "Re3",
+      "Qxe3",
+      "Qg1"
+     ]
+    }
+   ],
+   "clock": 242.9
+  },
   {
    "game": "190e078f-0114-11f2-a90b-2e30f601000f",
    "url": "https://www.chess.com/game/live/190848668316",
@@ -1215,124 +1695,6 @@
    "clock": 590.9
   },
   {
-   "game": "5e8ca1ce-01c0-11f2-ba94-bc037701000f",
-   "url": "https://www.chess.com/game/live/190940657356",
-   "date": "2026-12-27",
-   "color": "w",
-   "opponent": {
-    "username": "CommendableCrew9",
-    "rating": 636
-   },
-   "moveNumber": 27,
-   "san": "b5",
-   "playedUci": "b4b5",
-   "best": {
-    "uci": "b7c8",
-    "san": "Bxc8",
-    "cp": 504,
-    "pv": [
-     "b7c8",
-     "c6c8",
-     "e1c1",
-     "c8b8",
-     "c1c4",
-     "b8b6",
-     "c4d4",
-     "b6f6",
-     "b4b5",
-     "a7a6",
-     "b5a6",
-     "f6a6"
-    ]
-   },
-   "evalBefore": 504,
-   "evalAfter": -700,
-   "drop": 79.4,
-   "fen": "2r3k1/pB3pp1/2r4p/8/1P1p4/P4b2/3K1P1P/4R1R1 w - - 3 27",
-   "phase": "middlegame",
-   "tags": [
-    "missed a capture"
-   ],
-   "lines": [
-    {
-     "uci": "b7c8",
-     "san": "Bxc8",
-     "cp": 504,
-     "pv": [
-      "b7c8",
-      "c6c8",
-      "e1c1",
-      "c8b8",
-      "c1c4",
-      "b8b6",
-      "c4d4",
-      "b6f6"
-     ],
-     "pvSan": [
-      "Bxc8",
-      "Rxc8",
-      "Rc1",
-      "Rb8",
-      "Rc4",
-      "Rb6",
-      "Rxd4",
-      "Rf6"
-     ]
-    },
-    {
-     "uci": "b7c6",
-     "san": "Bxc6",
-     "cp": 399,
-     "pv": [
-      "b7c6",
-      "c8c6",
-      "e1e8",
-      "g8h7",
-      "e8d8",
-      "c6f6",
-      "d8d4",
-      "g7g5"
-     ],
-     "pvSan": [
-      "Bxc6",
-      "Rxc6",
-      "Re8+",
-      "Kh7",
-      "Rd8",
-      "Rf6",
-      "Rxd4",
-      "g5"
-     ]
-    },
-    {
-     "uci": "e1e7",
-     "san": "Re7",
-     "cp": -469,
-     "pv": [
-      "e1e7",
-      "c6c2",
-      "d2d3",
-      "c8c3",
-      "d3d4",
-      "c3c4",
-      "d4d3",
-      "c2c3"
-     ],
-     "pvSan": [
-      "Re7",
-      "Rc2+",
-      "Kd3",
-      "R8c3+",
-      "Kxd4",
-      "Rc4+",
-      "Kd3",
-      "R2c3+"
-     ]
-    }
-   ],
-   "clock": 473.4
-  },
-  {
    "game": "3cfa8de0-0119-11f2-a6ce-354c9f01000f",
    "url": "https://www.chess.com/game/live/190851383554",
    "date": "2026-12-26",
@@ -1569,124 +1931,6 @@
    "clock": 246.7
   },
   {
-   "game": "29a5f3e9-0111-11f2-98c5-81c62101000f",
-   "url": "https://www.chess.com/game/live/190847187816",
-   "date": "2026-12-26",
-   "color": "w",
-   "opponent": {
-    "username": "gest00746",
-    "rating": 476
-   },
-   "moveNumber": 21,
-   "san": "Rd1",
-   "playedUci": "c1d1",
-   "best": {
-    "uci": "f5f6",
-    "san": "f6+",
-    "cp": 537,
-    "pv": [
-     "f5f6",
-     "g7f6",
-     "e5f6",
-     "e7e8",
-     "c1d1",
-     "a6c5",
-     "b2b4",
-     "d3e5",
-     "d1d8",
-     "e8d8",
-     "b4c5",
-     "e5f3"
-    ]
-   },
-   "evalBefore": 537,
-   "evalAfter": -191,
-   "drop": 54.7,
-   "fen": "3r3r/p3kpp1/npp1p3/4PPN1/6P1/2Nn1R1P/PP6/2R3K1 w - - 1 21",
-   "phase": "middlegame",
-   "tags": [
-    "dropped a pawn"
-   ],
-   "lines": [
-    {
-     "uci": "f5f6",
-     "san": "f6+",
-     "cp": 537,
-     "pv": [
-      "f5f6",
-      "g7f6",
-      "e5f6",
-      "e7e8",
-      "c1d1",
-      "a6c5",
-      "b2b4",
-      "d3e5"
-     ],
-     "pvSan": [
-      "f6+",
-      "gxf6",
-      "exf6+",
-      "Ke8",
-      "Rd1",
-      "Nac5",
-      "b4",
-      "Ne5"
-     ]
-    },
-    {
-     "uci": "f5e6",
-     "san": "fxe6",
-     "cp": 5,
-     "pv": [
-      "f5e6",
-      "d3e5",
-      "f3f7",
-      "e5f7",
-      "g5f7",
-      "a6c5",
-      "f7h8",
-      "d8h8"
-     ],
-     "pvSan": [
-      "fxe6",
-      "Nxe5",
-      "Rxf7+",
-      "Nxf7",
-      "Nxf7",
-      "Nc5",
-      "Nxh8",
-      "Rxh8"
-     ]
-    },
-    {
-     "uci": "c1c2",
-     "san": "Rc2",
-     "cp": -40,
-     "pv": [
-      "c1c2",
-      "d3e5",
-      "f3e3",
-      "e5c4",
-      "e3e4",
-      "c4d6",
-      "e4a4",
-      "a6c5"
-     ],
-     "pvSan": [
-      "Rc2",
-      "Nxe5",
-      "Re3",
-      "Nc4",
-      "Re4",
-      "Nd6",
-      "Ra4",
-      "Nc5"
-     ]
-    }
-   ],
-   "clock": 365.6
-  },
-  {
    "game": "58a9faf0-0146-11f2-8bb7-ac907501000f",
    "url": "https://www.chess.com/game/live/190879633522",
    "date": "2026-12-26",
@@ -1804,6 +2048,85 @@
     }
    ],
    "clock": 503.5
+  },
+  {
+   "game": "f5b8db06-01a9-11f2-a6ce-354c9f01000f",
+   "url": "https://www.chess.com/game/live/190932033554",
+   "date": "2026-12-27",
+   "color": "b",
+   "opponent": {
+    "username": "jorjee-k",
+    "rating": 727
+   },
+   "moveNumber": 40,
+   "san": "Kf8",
+   "playedUci": "g8f8",
+   "best": {
+    "uci": "c6d6",
+    "san": "Qd6+",
+    "cp": 9980,
+    "pv": [
+     "c6d6",
+     "d8e8",
+     "c3e3"
+    ]
+   },
+   "evalBefore": 9980,
+   "evalAfter": 0,
+   "drop": 50,
+   "fen": "3K2k1/5p2/2q2p2/8/8/2r5/8/8 b - - 1 40",
+   "phase": "middlegame",
+   "tags": [
+    "positional slip"
+   ],
+   "lines": [
+    {
+     "uci": "c6d6",
+     "san": "Qd6+",
+     "cp": 9980,
+     "pv": [
+      "c6d6",
+      "d8e8",
+      "c3e3"
+     ],
+     "pvSan": [
+      "Qd6+",
+      "Ke8",
+      "Re3#"
+     ]
+    },
+    {
+     "uci": "c3d3",
+     "san": "Rd3+",
+     "cp": 9980,
+     "pv": [
+      "c3d3",
+      "d8e7",
+      "c6e6"
+     ],
+     "pvSan": [
+      "Rd3+",
+      "Ke7",
+      "Qe6#"
+     ]
+    },
+    {
+     "uci": "c6b7",
+     "san": "Qb7",
+     "cp": 9980,
+     "pv": [
+      "c6b7",
+      "d8e8",
+      "c3c8"
+     ],
+     "pvSan": [
+      "Qb7",
+      "Ke8",
+      "Rc8#"
+     ]
+    }
+   ],
+   "clock": 372.5
   }
  ],
  "puzzles": [
@@ -8211,6 +8534,328 @@
    "tags": [
     "positional slip"
    ]
+  },
+  {
+   "id": "573f790f-020b-11f2-9b36-feb61c01000f-16",
+   "game": "573f790f-020b-11f2-9b36-feb61c01000f",
+   "url": "https://www.chess.com/game/live/190981655500",
+   "date": "2026-12-27",
+   "fen": "r1bqk2r/pp1pbp2/2n2n1p/2p1p1p1/4P1P1/3P1P1N/PPP2B1P/RN1QKB1R b KQkq - 1 8",
+   "played": {
+    "san": "O-O",
+    "uci": "e8g8"
+   },
+   "best": {
+    "uci": "d8b6",
+    "san": "Qb6",
+    "cp": 256,
+    "pv": [
+     "d8b6",
+     "b1d2",
+     "b6b2",
+     "f1g2",
+     "c6b4",
+     "a1c1",
+     "b2a2",
+     "d2c4",
+     "b7b5",
+     "c4e3",
+     "d7d5",
+     "e1g1"
+    ]
+   },
+   "lines": [
+    {
+     "uci": "d8b6",
+     "san": "Qb6",
+     "cp": 256,
+     "pv": [
+      "d8b6",
+      "b1d2",
+      "b6b2",
+      "f1g2",
+      "c6b4",
+      "a1c1",
+      "b2a2",
+      "d2c4"
+     ],
+     "pvSan": [
+      "Qb6",
+      "Nd2",
+      "Qxb2",
+      "Bg2",
+      "Nb4",
+      "Rc1",
+      "Qxa2",
+      "Nc4"
+     ]
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "cp": 224,
+     "pv": [
+      "d7d5",
+      "e4d5",
+      "f6d5",
+      "c2c4",
+      "d8a5",
+      "b1d2",
+      "d5c7",
+      "f1g2"
+     ],
+     "pvSan": [
+      "d5",
+      "exd5",
+      "Nxd5",
+      "c4",
+      "Qa5+",
+      "Nd2",
+      "Nc7",
+      "Bg2"
+     ]
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "cp": 199,
+     "pv": [
+      "d7d6",
+      "b1c3",
+      "h6h5",
+      "h1g1",
+      "c6d4",
+      "c3d5",
+      "f6d5",
+      "e4d5"
+     ],
+     "pvSan": [
+      "d6",
+      "Nc3",
+      "h5",
+      "Rg1",
+      "Nd4",
+      "Nd5",
+      "Nxd5",
+      "exd5"
+     ]
+    }
+   ],
+   "drop": 20.7,
+   "moveNumber": 8,
+   "phase": "opening",
+   "tags": [
+    "positional slip"
+   ]
+  },
+  {
+   "id": "573f790f-020b-11f2-9b36-feb61c01000f-52",
+   "game": "573f790f-020b-11f2-9b36-feb61c01000f",
+   "url": "https://www.chess.com/game/live/190981655500",
+   "date": "2026-12-27",
+   "fen": "r1br2k1/1p3p2/p1n4p/2p5/6Pp/NP1N2q1/P7/Q3RK2 b - - 3 26",
+   "played": {
+    "san": "Rxd3",
+    "uci": "d8d3"
+   },
+   "best": {
+    "uci": "c8g4",
+    "san": "Bxg4",
+    "cp": 9920,
+    "pv": [
+     "c8g4",
+     "e1e4",
+     "g3d3",
+     "f1g1",
+     "d3g3",
+     "g1f1",
+     "g4h3",
+     "f1e2",
+     "g3g2",
+     "e2e3",
+     "g2d2",
+     "e3f3"
+    ]
+   },
+   "lines": [
+    {
+     "uci": "c8g4",
+     "san": "Bxg4",
+     "cp": 9920,
+     "pv": [
+      "c8g4",
+      "e1e4",
+      "g3d3",
+      "f1g1",
+      "d3g3",
+      "g1f1",
+      "g4h3",
+      "f1e2"
+     ],
+     "pvSan": [
+      "Bxg4",
+      "Re4",
+      "Qxd3+",
+      "Kg1",
+      "Qg3+",
+      "Kf1",
+      "Bh3+",
+      "Ke2"
+     ]
+    },
+    {
+     "uci": "g3d3",
+     "san": "Qxd3+",
+     "cp": 9900,
+     "pv": [
+      "g3d3",
+      "e1e2",
+      "c8g4",
+      "a1e1",
+      "c6d4",
+      "e1f2",
+      "d4e2",
+      "a3c4"
+     ],
+     "pvSan": [
+      "Qxd3+",
+      "Re2",
+      "Bxg4",
+      "Qe1",
+      "Nd4",
+      "Qf2",
+      "Nxe2",
+      "Nc4"
+     ]
+    },
+    {
+     "uci": "g3h3",
+     "san": "Qh3+",
+     "cp": 9880,
+     "pv": [
+      "g3h3",
+      "f1g1",
+      "h3g3",
+      "g1h1",
+      "c8g4",
+      "e1e3",
+      "g3e3",
+      "a1g1"
+     ],
+     "pvSan": [
+      "Qh3+",
+      "Kg1",
+      "Qg3+",
+      "Kh1",
+      "Bxg4",
+      "Re3",
+      "Qxe3",
+      "Qg1"
+     ]
+    }
+   ],
+   "drop": 100,
+   "moveNumber": 26,
+   "phase": "middlegame",
+   "tags": [
+    "walked into mate"
+   ]
+  },
+  {
+   "id": "573f790f-020b-11f2-9b36-feb61c01000f-54",
+   "game": "573f790f-020b-11f2-9b36-feb61c01000f",
+   "url": "https://www.chess.com/game/live/190981655500",
+   "date": "2026-12-27",
+   "fen": "r1b3k1/1p3p2/p1n4p/2p5/6Pp/1P1r2q1/P1N5/Q3RK2 b - - 1 27",
+   "played": {
+    "san": "h3",
+    "uci": "h4h3"
+   },
+   "best": {
+    "uci": "g3h3",
+    "san": "Qh3+",
+    "cp": 9970,
+    "pv": [
+     "g3h3",
+     "f1f2",
+     "h3h2",
+     "f2f1",
+     "d3f3"
+    ]
+   },
+   "lines": [
+    {
+     "uci": "g3h3",
+     "san": "Qh3+",
+     "cp": 9970,
+     "pv": [
+      "g3h3",
+      "f1f2",
+      "h3h2",
+      "f2f1",
+      "d3f3"
+     ],
+     "pvSan": [
+      "Qh3+",
+      "Kf2",
+      "Qh2+",
+      "Kf1",
+      "Rf3#"
+     ]
+    },
+    {
+     "uci": "d3f3",
+     "san": "Rf3+",
+     "cp": 9960,
+     "pv": [
+      "d3f3",
+      "f1e2",
+      "f3f2",
+      "e2d1",
+      "g3d3",
+      "d1c1",
+      "d3c2"
+     ],
+     "pvSan": [
+      "Rf3+",
+      "Ke2",
+      "Rf2+",
+      "Kd1",
+      "Qd3+",
+      "Kc1",
+      "Qxc2#"
+     ]
+    },
+    {
+     "uci": "g3f4",
+     "san": "Qf4+",
+     "cp": 9960,
+     "pv": [
+      "g3f4",
+      "f1g1",
+      "d3g3",
+      "g1h2",
+      "f4f2",
+      "h2h1",
+      "f2g2"
+     ],
+     "pvSan": [
+      "Qf4+",
+      "Kg1",
+      "Rg3+",
+      "Kh2",
+      "Qf2+",
+      "Kh1",
+      "Qg2#"
+     ]
+    }
+   ],
+   "drop": 100,
+   "moveNumber": 27,
+   "phase": "middlegame",
+   "tags": [
+    "walked into mate"
+   ]
   }
  ],
  "firstMoves": [
@@ -8226,10 +8871,10 @@
   {
    "firstMove": "c5",
    "color": "b",
-   "games": 5,
-   "record": "1-3-1",
-   "score": 30,
-   "accuracy": 74.7,
+   "games": 6,
+   "record": "2-3-1",
+   "score": 41.7,
+   "accuracy": 74.1,
    "smallSample": false
   },
   {
