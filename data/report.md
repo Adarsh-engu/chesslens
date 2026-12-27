@@ -1,23 +1,23 @@
 # chess report: adarsh7147
 
-33 games, 2021-05-25 to 2026-12-27, 918 of his moves graded with Stockfish 19 at depth 14 (deep check at 20).
+34 games, 2021-05-25 to 2026-12-27, 945 of his moves graded with Stockfish 19 at depth 14 (deep check at 20).
 
-Record 21-11-1, mean accuracy 78.5, 60 blunders, 55 mistakes, 80 inaccuracies.
+Record 22-11-1, mean accuracy 79.1, 60 blunders, 55 mistakes, 81 inaccuracies.
 
 ## By phase
 | phase | moves | accuracy | blunders | per 100 |
 |---|---|---|---|---|
-| opening | 300 | 77.8 | 13 | 4.3 |
-| middlegame | 526 | 72.8 | 45 | 8.6 |
+| opening | 310 | 78 | 13 | 4.2 |
+| middlegame | 543 | 73.2 | 45 | 8.3 |
 | endgame | 92 | 82 | 2 | 2.2 |
 
 ## By colour
-- white: 17 games, 14-3-0, accuracy 87.8, 27 blunders
+- white: 18 games, 15-3-0, accuracy 88.2, 27 blunders
 - black: 13 games, 6-6-1, accuracy 85.2, 33 blunders
 
 ## By opponent strength
 - opponent rated above him: 10 games, 1-8-1, accuracy 71.6, blunders per 100 moves 10
-- opponent rated at or below him: 20 games, 19-1-0, accuracy 82, blunders per 100 moves 5
+- opponent rated at or below him: 21 games, 20-1-0, accuracy 82.7, blunders per 100 moves 4.8
 
 ## Openings as white
 | opening | games | record | score% | accuracy | first error |
@@ -32,6 +32,7 @@ Record 21-11-1, mean accuracy 78.5, 60 blunders, 55 mistakes, 80 inaccuracies.
 | Pirc Defense* | 1 | 1-0-0 | 100 | 69.5 | 4 |
 | Kings Pawn* | 1 | 1-0-0 | 100 | 94.4 | 4 |
 | French Defense* | 1 | 1-0-0 | 100 | 93.3 | 2 |
+| Owen Defense* | 1 | 1-0-0 | 100 | 96.9 | 6 |
 | Sicilian Defense* | 1 | 0-1-0 | 0 | 74 | 8 |
 
 ## Openings as black
@@ -48,7 +49,7 @@ Record 21-11-1, mean accuracy 78.5, 60 blunders, 55 mistakes, 80 inaccuracies.
 `*` fewer than three games.
 
 ## Mistake patterns
-- positional slip: 126
+- positional slip: 127
 - missed a capture: 25
 - dropped a pawn: 22
 - hanging piece: 18

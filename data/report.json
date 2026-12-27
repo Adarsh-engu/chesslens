@@ -4,9 +4,9 @@
   "engine": "Stockfish 19",
   "depth": 14,
   "deepDepth": 20,
-  "generatedAt": "2026-12-27T16:03:11.441Z",
-  "gamesAnalysed": 33,
-  "gamesGraded": 30,
+  "generatedAt": "2026-12-27T16:15:34.887Z",
+  "gamesAnalysed": 34,
+  "gamesGraded": 31,
   "gamesTooShort": 3,
   "shortGames": [
    {
@@ -30,51 +30,51 @@
   ],
   "firstGame": "2021-05-25",
   "lastGame": "2026-12-27",
-  "positionsSearched": 3207,
-  "movesGraded": 918,
+  "positionsSearched": 3294,
+  "movesGraded": 945,
   "ratingRange": [
    509,
-   857
+   866
   ]
  },
  "overall": {
-  "record": "21-11-1",
-  "accuracy": 78.5,
+  "record": "22-11-1",
+  "accuracy": 79.1,
   "accuracyMedian": 78.8,
   "counts": {
-   "best": 609,
-   "good": 107,
-   "inaccuracy": 80,
+   "best": 630,
+   "good": 112,
+   "inaccuracy": 81,
    "mistake": 55,
    "blunder": 60,
    "forced": 7
   },
-  "blundersPer100": 6.5,
-  "mistakesPer100": 6,
-  "inaccuraciesPer100": 8.7
+  "blundersPer100": 6.3,
+  "mistakesPer100": 5.8,
+  "inaccuraciesPer100": 8.6
  },
  "byPhase": {
   "opening": {
-   "moves": 300,
-   "accuracy": 77.8,
-   "best": 171,
-   "good": 59,
-   "inaccuracy": 37,
+   "moves": 310,
+   "accuracy": 78,
+   "best": 178,
+   "good": 61,
+   "inaccuracy": 38,
    "mistake": 20,
    "blunder": 13,
-   "blundersPer100": 4.3,
-   "errorsPer100": 11
+   "blundersPer100": 4.2,
+   "errorsPer100": 10.6
   },
   "middlegame": {
-   "moves": 526,
-   "accuracy": 72.8,
-   "best": 356,
-   "good": 48,
+   "moves": 543,
+   "accuracy": 73.2,
+   "best": 370,
+   "good": 51,
    "inaccuracy": 38,
    "mistake": 33,
    "blunder": 45,
-   "blundersPer100": 8.6,
-   "errorsPer100": 14.8
+   "blundersPer100": 8.3,
+   "errorsPer100": 14.4
   },
   "endgame": {
    "moves": 92,
@@ -90,11 +90,11 @@
  },
  "byColor": {
   "w": {
-   "games": 17,
-   "record": "14-3-0",
-   "score": 82.4,
-   "accuracy": 87.8,
-   "blundersPer100": 5.2,
+   "games": 18,
+   "record": "15-3-0",
+   "score": 83.3,
+   "accuracy": 88.2,
+   "blundersPer100": 4.9,
    "blunders": 27,
    "mistakes": 29
   },
@@ -119,10 +119,10 @@
   },
   "weaker": {
    "label": "opponent rated at or below him",
-   "games": 20,
-   "record": "19-1-0",
-   "accuracy": 82,
-   "blundersPer100": 5,
+   "games": 21,
+   "record": "20-1-0",
+   "accuracy": 82.7,
+   "blundersPer100": 4.8,
    "avgRatingGap": 81
   }
  },
@@ -245,6 +245,18 @@
     "accuracy": 93.3,
     "avgOpponent": 845,
     "avgFirstError": 2,
+    "blunders": 0,
+    "smallSample": true
+   },
+   {
+    "opening": "Owen Defense",
+    "eco": "B00",
+    "games": 1,
+    "record": "1-0-0",
+    "score": 100,
+    "accuracy": 96.9,
+    "avgOpponent": 792,
+    "avgFirstError": 6,
     "blunders": 0,
     "smallSample": true
    },
@@ -712,14 +724,14 @@
  },
  "patterns": {
   "counts": {
-   "positional slip": 126,
+   "positional slip": 127,
    "missed a capture": 25,
    "hanging piece": 18,
    "dropped a pawn": 22,
    "lost an exchange or piece to a tactic": 5,
    "walked into mate": 4
   },
-  "errors": 195,
+  "errors": 196,
   "examples": [
    {
     "game": "3a1d97d5-bd3b-11eb-a3bf-09ff3c010001",
@@ -8862,10 +8874,10 @@
   {
    "firstMove": "e4",
    "color": "w",
-   "games": 15,
-   "record": "14-1-0",
-   "score": 93.3,
-   "accuracy": 82.6,
+   "games": 16,
+   "record": "15-1-0",
+   "score": 93.8,
+   "accuracy": 83.5,
    "smallSample": false
   },
   {
