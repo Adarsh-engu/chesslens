@@ -5,3 +5,4 @@ data/evals.json
 .DS_Store
 pdf/case-study.html
 pdf/case-study.pdf
+vendor/stockfish/

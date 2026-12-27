@@ -7,10 +7,18 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main class="shell">
-  <h1>chesslens</h1>
-  <p class="lede">Local analysis for a chess.com account. Nothing leaves this machine.</p>
-  <p class="note">Pipeline coming up: pull games, grade every move, build the report and the trainer.</p>
-</main>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#/profile"><span class="mark"></span> chesslens</a>
+    <nav class="nav">
+      <a href="#/profile" data-nav="profile">Profile</a>
+      <a href="#/games" data-nav="games">Games</a>
+      <a href="#/trainer" data-nav="trainer">Trainer</a>
+    </nav>
+    <div class="foot">Local analysis of one chess.com account.<br>Nothing leaves this machine.</div>
+  </aside>
+  <main id="view"></main>
+</div>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
