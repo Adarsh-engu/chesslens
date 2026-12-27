@@ -272,7 +272,11 @@ function showGame(id) {
     document.getElementById('evaltext').textContent = last ? `${last.san} · ${evalText(last.evalWhite)}` : 'start';
     document.querySelectorAll('.mv').forEach((el) => el.classList.toggle('on', Number(el.dataset.ply) === ply));
     const on = document.querySelector('.mv.on');
-    if (on) on.scrollIntoView({ block: 'nearest' });
+    const list = document.getElementById('movelist');
+    if (on && list) {
+      const target = on.offsetTop - list.clientHeight / 2 + on.clientHeight / 2;
+      list.scrollTop = Math.max(0, target);
+    }
   };
 
   const list = document.getElementById('movelist');
