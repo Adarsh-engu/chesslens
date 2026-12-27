@@ -58,7 +58,7 @@
   },
   "puzzle_rush": {}
  },
- "fetchedAt": "2026-12-27T14:49:19.794Z",
+ "fetchedAt": "2026-12-27T15:54:30.872Z",
  "archives": [
   "https://api.chess.com/pub/player/adarsh7147/games/2021/05",
   "https://api.chess.com/pub/player/adarsh7147/games/2021/09",
@@ -879,6 +879,30 @@
    "eco": "D05",
    "ecoUrl": "https://www.chess.com/openings/Colle-System-3...e6",
    "opening": "Colle System 3...e6",
+   "accuracies": null
+  },
+  {
+   "id": "573f790f-020b-11f2-9b36-feb61c01000f",
+   "url": "https://www.chess.com/game/live/190981655500",
+   "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.27\"]\n[Round \"-\"]\n[White \"marCxdx\"]\n[Black \"Adarsh7147\"]\n[Result \"0-1\"]\n[CurrentPosition \"r5k1/1p3p2/p1n4p/2p5/6b1/1P1r3p/P1N3q1/Q3RK2 w - - 2 30\"]\n[Timezone \"UTC\"]\n[ECO \"B20\"]\n[ECOUrl \"https://www.chess.com/openings/Sicilian-Defense-2.d3\"]\n[UTCDate \"2026.12.27\"]\n[UTCTime \"15:36:53\"]\n[WhiteElo \"703\"]\n[BlackElo \"856\"]\n[TimeControl \"600+5\"]\n[Termination \"Adarsh7147 won by checkmate\"]\n[StartTime \"15:36:53\"]\n[EndDate \"2026.12.27\"]\n[EndTime \"15:51:05\"]\n[Link \"https://www.chess.com/game/live/573f790f-020b-11f2-9b36-feb61c01000f\"]\n\n1. e4 {[%clk 0:10:02.7]} 1... c5 {[%clk 0:10:02.2]} 2. d3 {[%clk 0:10:03.4]} 2... Nf6 {[%clk 0:09:58.3]} 3. f3 {[%clk 0:10:03.9]} 3... Nc6 {[%clk 0:09:49.5]} 4. Nh3 {[%clk 0:10:06.4]} 4... e5 {[%clk 0:09:37.5]} 5. g4 {[%clk 0:09:54.8]} 5... Be7 {[%clk 0:09:19.1]} 6. Bg5 {[%clk 0:09:45.8]} 6... h6 {[%clk 0:09:09]} 7. Bh4 {[%clk 0:09:40.9]} 7... g5 {[%clk 0:09:11]} 8. Bf2 {[%clk 0:09:40.9]} 8... O-O {[%clk 0:09:02.8]} 9. Be3 {[%clk 0:09:30.7]} 9... d5 {[%clk 0:08:43.5]} 10. exd5 {[%clk 0:09:29.7]} 10... Nxd5 {[%clk 0:08:44.7]} 11. d4 {[%clk 0:09:25.4]} 11... Nxe3 {[%clk 0:08:44.9]} 12. Qc1 {[%clk 0:09:20.7]} 12... exd4 {[%clk 0:08:38.9]} 13. b3 {[%clk 0:08:42.6]} 13... Nxf1 {[%clk 0:08:26.4]} 14. Kxf1 {[%clk 0:08:45.2]} 14... d3 {[%clk 0:08:02.9]} 15. cxd3 {[%clk 0:08:43.8]} 15... Qxd3+ {[%clk 0:07:59.1]} 16. Kg2 {[%clk 0:08:38.4]} 16... Qe2+ {[%clk 0:07:33.3]} 17. Nf2 {[%clk 0:08:39]} 17... Rd8 {[%clk 0:07:18]} 18. Nc3 {[%clk 0:08:42.5]} 18... Qe5 {[%clk 0:07:04.2]} 19. Nb5 {[%clk 0:08:33.7]} 19... a6 {[%clk 0:06:38.6]} 20. Na3 {[%clk 0:08:21.5]} 20... Bf6 {[%clk 0:06:06.1]} 21. Re1 {[%clk 0:08:23.8]} 21... Qc7 {[%clk 0:04:41.9]} 22. h4 {[%clk 0:08:13.7]} 22... gxh4 {[%clk 0:04:36.9]} 23. f4 {[%clk 0:08:12]} 23... Bxa1 {[%clk 0:04:22.2]} 24. Qxa1 {[%clk 0:08:07.6]} 24... Qxf4 {[%clk 0:04:23.5]} 25. Nd3 {[%clk 0:07:55.3]} 25... Qg3+ {[%clk 0:04:16.6]} 26. Kf1 {[%clk 0:07:49.6]} 26... Rxd3 {[%clk 0:04:02.9]} 27. Nc2 {[%clk 0:07:37.9]} 27... h3 {[%clk 0:03:55.3]} 28. Ke2 {[%clk 0:07:11.8]} 28... Bxg4+ {[%clk 0:03:47.4]} 29. Kf1 {[%clk 0:07:10.9]} 29... Qg2# {[%clk 0:03:45.7]} 0-1\n",
+   "rated": true,
+   "rules": "chess",
+   "timeClass": "rapid",
+   "timeControl": "600+5",
+   "endTime": 1798386665,
+   "white": {
+    "username": "marCxdx",
+    "rating": 703,
+    "result": "checkmated"
+   },
+   "black": {
+    "username": "Adarsh7147",
+    "rating": 856,
+    "result": "win"
+   },
+   "eco": "B20",
+   "ecoUrl": "https://www.chess.com/openings/Sicilian-Defense-2.d3",
+   "opening": "Sicilian Defense 2.d3",
    "accuracies": null
   }
  ]
