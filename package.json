@@ -1,0 +1,11 @@
+{
+  "name": "chesslens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local chess.com game analysis and blunder trainer",
+  "scripts": {
+    "start": "node server.mjs",
+    "analyze": "node analyze.mjs"
+  }
+}
