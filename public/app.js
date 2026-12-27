@@ -54,7 +54,7 @@ function showProfile() {
           <span>rapid ${rapid.last?.rating ?? '-'}</span><span>·</span>
           <span>best ${rapid.best?.rating ?? '-'}</span><span>·</span>
           <span>${record}</span><span>·</span>
-          <span>${p.games.length} games pulled, ${analysed} analysed</span>
+          <span>${p.games.length} games pulled, ${analysed} rapid games analysed</span>
         </div>
       </div>
       <div class="row">
