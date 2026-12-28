@@ -1,9 +1,10 @@
 // chesslens - local server. no dependencies, no accounts.
 import { createServer } from 'node:http';
-import { readFile, writeFile, stat } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { drillView, record as recordDrill, emptyState } from './lib/drill.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const publicDir = join(root, 'public');
@@ -44,6 +45,18 @@ function safeJoin(dir, urlPath) {
   return join(dir, p);
 }
 
+function readBody(req, limit = 20000) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (d) => {
+      body += d;
+      if (body.length > limit) reject(new Error('body too large'));
+    });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+
 const readJson = async (name) => {
   try {
     return JSON.parse(await readFile(join(dataDir, name), 'utf8'));
@@ -51,6 +64,21 @@ const readJson = async (name) => {
     return null;
   }
 };
+
+// drill progress lives in data/drill.json, written whole on every answer so a
+// half written file can never be read back
+const drillFile = () => join(dataDir, 'drill.json');
+
+async function readDrill() {
+  const state = await readJson('drill.json');
+  return state && state.puzzles ? state : emptyState();
+}
+
+async function saveDrill(state) {
+  const tmp = `${drillFile()}.tmp`;
+  await writeFile(tmp, JSON.stringify(state, null, 1));
+  await rename(tmp, drillFile());
+}
 
 // one analysis run at a time, with its output kept so a page can follow along
 let job = null;
@@ -87,6 +115,27 @@ const server = createServer(async (req, res) => {
     const report = await readJson('report.json');
     if (!report) return sendJson(res, { error: 'no report yet' }, 404);
     return sendJson(res, report);
+  }
+
+  // the drill: the puzzle queue and the per bucket numbers, plus where each puzzle stands
+  if (path === '/api/drill') {
+    const report = await readJson('report.json');
+    return sendJson(res, drillView(report?.puzzles || [], await readDrill()));
+  }
+
+  if (path === '/api/drill/attempt' && req.method === 'POST') {
+    let body;
+    try {
+      body = JSON.parse((await readBody(req)) || '{}');
+    } catch {
+      return sendJson(res, { error: 'bad request' }, 400);
+    }
+    const report = await readJson('report.json');
+    const puzzles = report?.puzzles || [];
+    if (!puzzles.some((p) => p.id === body.id)) return sendJson(res, { error: 'unknown puzzle' }, 404);
+    const next = recordDrill(await readDrill(), body.id, Boolean(body.ok));
+    await saveDrill(next);
+    return sendJson(res, drillView(puzzles, next));
   }
 
   if (path === '/api/refresh' && req.method === 'POST') {

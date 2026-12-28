@@ -2,7 +2,7 @@ import { Chess } from '/vendor/chess.js';
 import { boardSvg, loadPieces } from '/board.js';
 
 const view = document.getElementById('view');
-const state = { profile: null, analysis: null, game: null, puzzleIndex: 0, score: { right: 0, wrong: 0 } };
+const state = { profile: null, analysis: null };
 
 const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toFixed(d);
 const pct = (v) => `${Math.round(v)}%`;
@@ -305,58 +305,128 @@ function showGame(id) {
   render();
 }
 
-// ---------------- trainer ----------------
+// ---------------- drill ----------------
+// every puzzle sits in the bucket its error came from, and the queue comes from the
+// server so a miss comes back and a clean answer waits its due date
+let drill = null;
+let session = null;
+let bucketFilter = null;
+
 function puzzles() {
   return state.profile?.report?.puzzles || [];
 }
 
-function showTrainer() {
-  nav('trainer');
-  const all = puzzles();
-  if (!all.length) {
-    view.innerHTML = `<div class="emptystate">No puzzles yet. They come from his blunders, so analyse some games first.</div>`;
+const puzzleById = (id) => puzzles().find((p) => p.id === id);
+
+async function fetchDrill() {
+  const res = await fetch('/api/drill');
+  return res.ok ? res.json() : null;
+}
+
+async function sendAttempt(id, ok) {
+  const res = await fetch('/api/drill/attempt', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id, ok }),
+  });
+  return res.ok ? res.json() : null;
+}
+
+function startSession(bucket = null) {
+  bucketFilter = bucket;
+  const ids = (drill?.queue || []).filter((r) => !bucket || r.bucket === bucket).map((r) => r.id);
+  session = { bucket, ids, index: 0, right: 0, wrong: 0, again: new Set() };
+}
+
+function renderPanel() {
+  const box = document.getElementById('buckets');
+  const sum = document.getElementById('drillsum');
+  const score = document.getElementById('drillscore');
+  if (!box || !drill) return;
+  const attempts = drill.buckets.reduce((a, b) => a + b.attempts, 0);
+  const successes = drill.buckets.reduce((a, b) => a + b.successes, 0);
+  if (sum) {
+    sum.innerHTML = `${drill.total} puzzles from his blunders · ${drill.due} due · ${drill.fresh} new · ${
+      attempts ? `${successes}/${attempts} right so far` : 'nothing tried yet'
+    }`;
+  }
+  if (score) {
+    score.innerHTML = session ? `<span>${session.right} right</span><span>·</span><span>${session.wrong} missed</span>` : '';
+  }
+  box.innerHTML = drill.buckets
+    .map((b) => {
+      const on = session?.bucket === b.bucket;
+      const bits = [];
+      if (b.fresh) bits.push(`${b.fresh} new`);
+      if (b.due) bits.push(`${b.due} due`);
+      const tail = b.puzzles === 0 ? 'no puzzles' : bits.join(' · ') || 'nothing due';
+      return `<div class="bucket${on ? ' on' : ''}" data-bucket="${esc(b.bucket)}" title="drill ${esc(b.bucket)}">
+        <div class="name">${esc(b.bucket)}</div>
+        <div class="v">${b.rate === null ? '<span class="dim" style="font-size:13px;font-weight:400">not tried</span>' : pct(b.rate)}</div>
+        <div class="bar"><i style="width:${b.rate || 0}%"></i></div>
+        <div class="small dim" style="margin-top:6px">${b.puzzles} puzzle${b.puzzles === 1 ? '' : 's'} · ${tail}</div>
+      </div>`;
+    })
+    .join('');
+  box.querySelectorAll('.bucket').forEach((el) => {
+    el.onclick = () => {
+      startSession(el.dataset.bucket);
+      renderPanel();
+      renderPuzzle();
+    };
+  });
+}
+
+function renderPuzzle() {
+  const area = document.getElementById('drill-area');
+  const doneBox = document.getElementById('drill-done');
+  if (!area || !doneBox || !session) return;
+
+  const finished = session.index >= session.ids.length;
+  area.style.display = finished ? 'none' : '';
+  doneBox.style.display = finished ? '' : 'none';
+
+  if (finished) {
+    const next = drill?.nextDue ? new Date(drill.nextDue) : null;
+    const when = next ? ` Next puzzle is due ${next.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}.` : '';
+    const empty = session.ids.length === 0;
+    doneBox.innerHTML = `<div class="card">
+      <h3>${empty ? (session.bucket ? 'Nothing due in this bucket' : 'Nothing due right now') : 'Queue clear for now'}</h3>
+      <p class="small dim" style="margin:8px 0 12px">${
+        empty ? 'Every puzzle here is waiting on its due date.' : `${session.right} right, ${session.wrong} missed this session.`
+      }${when}</p>
+      <div class="row"><button class="btn primary" id="again">Go again</button><button class="btn" id="all-buckets">All buckets</button></div>
+    </div>`;
+    const reload = async (bucket) => {
+      drill = (await fetchDrill()) || drill;
+      startSession(bucket);
+      renderPanel();
+      renderPuzzle();
+    };
+    document.getElementById('again').onclick = () => reload(session.bucket);
+    document.getElementById('all-buckets').onclick = () => reload(null);
     return;
   }
-  if (state.puzzleIndex >= all.length) state.puzzleIndex = 0;
-  const p = all[state.puzzleIndex];
+
+  const p = puzzleById(session.ids[session.index]);
+  if (!p) {
+    session.index++;
+    return renderPuzzle();
+  }
   const chess = new Chess(p.fen);
   const flip = chess.turn() === 'b';
-  const score = state.score;
-
-  view.innerHTML = `
-    <div class="topline">
-      <div>
-        <h1>Trainer</h1>
-        <div class="row dim small" style="margin-top:4px">
-          <span>puzzle ${state.puzzleIndex + 1} of ${all.length}</span><span>·</span>
-          <span>from his game on ${p.date}, move ${p.moveNumber}</span>
-        </div>
-      </div>
-      <div class="row small dim"><span>${score.right} right</span><span>·</span><span>${score.wrong} missed</span></div>
-    </div>
-    <div class="board-area">
-      <div>
-        <div class="board-holder" id="board"></div>
-        <div class="row small dim" style="margin-top:10px">
-          <span>${flip ? 'black' : 'white'} to play. He played ${esc(p.played.san)} here.</span>
-        </div>
-      </div>
-      <div>
-        <div class="puzzle-q" style="margin-bottom:10px">Find the better move.</div>
-        <div id="feedback"></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn" id="show">Show me</button>
-          <button class="btn primary" id="next">Next</button>
-        </div>
-        <p class="small dim" style="margin-top:14px">Every puzzle is a position from his own games where he blundered. The engine line appears once he tries.</p>
-      </div>
-    </div>
-  `;
+  const bucket = drill?.queue.find((r) => r.id === p.id)?.bucket || session.bucket || '';
+  const where = document.getElementById('where');
+  const whereLine = () =>
+    `puzzle ${session.index + 1} of ${session.ids.length}${bucket ? ` · ${esc(bucket)}` : ''} · from his game on ${p.date}, move ${p.moveNumber}`;
+  if (where) where.innerHTML = whereLine();
+  const fb = document.getElementById('feedback');
+  fb.innerHTML = '';
+  document.getElementById('question').textContent = 'Find the better move.';
+  const boardEl = document.getElementById('board');
 
   let selected = null;
   let done = false;
-  const boardEl = document.getElementById('board');
-  const fb = document.getElementById('feedback');
 
   const draw = (extra = []) => {
     boardEl.innerHTML = boardSvg(chess.fen(), { size: 520, flip, highlight: selected ? [selected, ...extra] : extra });
@@ -369,13 +439,16 @@ function showTrainer() {
     const rect = boardEl.getBoundingClientRect();
     const x = (ev.clientX - rect.left) / rect.width;
     const y = (ev.clientY - rect.top) / rect.height;
-    const file = Math.floor(x * 8);
-    const rank = Math.floor((1 - y) * 8);
+    const col = Math.floor(x * 8); // from the left
+    const row = Math.floor(y * 8); // from the top
     const files = 'abcdefgh';
-    const sq = files[flip ? 7 - file : file] + (flip ? rank + 1 : 8 - rank);
+    const sq = files[flip ? 7 - col : col] + (flip ? row + 1 : 8 - row);
     const piece = chess.get(sq);
     if (selected) {
-      if (sq === selected) { selected = null; return draw(); }
+      if (sq === selected) {
+        selected = null;
+        return draw();
+      }
       const move = chess.moves({ square: selected, verbose: true }).find((m) => m.to === sq);
       if (move) return attempt(selected + sq + (move.promotion || ''));
     }
@@ -388,41 +461,115 @@ function showTrainer() {
     }
   };
 
-  const attempt = (uci) => {
+  const attempt = async (uci) => {
     done = true;
     const best = p.best?.uci;
     const alt = (p.lines || []).map((l) => l.uci);
     const ok = uci === best || alt.slice(0, 3).includes(uci);
     const line = (p.lines || [])[0];
     if (ok) {
-      state.score.right++;
+      session.right++;
       fb.innerHTML = `<div class="feedback ok"><b>That is the move.</b><div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
     } else {
-      state.score.wrong++;
+      session.wrong++;
+      if (!session.again.has(p.id)) {
+        session.again.add(p.id);
+        session.ids.push(p.id); // it comes back before the session ends
+        if (where) where.innerHTML = whereLine();
+      }
       fb.innerHTML = `<div class="feedback no"><b>Not the one.</b> Engine played <span class="mono">${esc(p.best?.san || '')}</span>.
         <div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
     }
     chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
     draw([uci.slice(0, 2), uci.slice(2, 4)]);
-    document.querySelector('.topline .row.small').innerHTML = `<span>${state.score.right} right</span><span>·</span><span>${state.score.wrong} missed</span>`;
+    renderPanel();
+    const fresh = await sendAttempt(p.id, ok);
+    if (fresh) {
+      drill = fresh;
+      renderPanel();
+    }
   };
 
   document.getElementById('show').onclick = () => {
-    if (!done) {
-      done = true;
-      state.score.wrong++;
-      const line = (p.lines || [])[0];
-      fb.innerHTML = `<div class="feedback"><b>${esc(p.best?.san || '')}</b> was the move.
-        <div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
-      draw(p.best ? [p.best.uci.slice(0, 2), p.best.uci.slice(2, 4)] : []);
+    if (done) return;
+    done = true;
+    session.wrong++;
+    if (!session.again.has(p.id)) {
+      session.again.add(p.id);
+      session.ids.push(p.id);
+      if (where) where.innerHTML = whereLine();
     }
+    const line = (p.lines || [])[0];
+    fb.innerHTML = `<div class="feedback"><b>${esc(p.best?.san || '')}</b> was the move.
+      <div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
+    draw(p.best ? [p.best.uci.slice(0, 2), p.best.uci.slice(2, 4)] : []);
+    renderPanel();
+    sendAttempt(p.id, false).then((fresh) => {
+      if (fresh) {
+        drill = fresh;
+        renderPanel();
+      }
+    });
   };
   document.getElementById('next').onclick = () => {
-    state.puzzleIndex = (state.puzzleIndex + 1) % all.length;
-    showTrainer();
+    session.index++;
+    renderPuzzle();
   };
 
   draw();
+}
+
+async function showTrainer() {
+  nav('trainer');
+  const all = puzzles();
+  if (!all.length) {
+    view.innerHTML = `<div class="emptystate">No puzzles yet. They come from his blunders, so analyse some games first.</div>`;
+    return;
+  }
+  if (!drill) drill = await fetchDrill();
+  if (!drill) {
+    view.innerHTML = `<div class="emptystate">The drill could not load. Check the server is up, then reload.</div>`;
+    return;
+  }
+  if (!session || session.index >= session.ids.length) startSession(bucketFilter);
+
+  view.innerHTML = `
+    <div class="topline">
+      <div>
+        <h1>Drill</h1>
+        <div class="dim small" style="margin-top:4px" id="drillsum"></div>
+      </div>
+      <div class="row small dim" id="drillscore"></div>
+    </div>
+    <div class="drill-page">
+    <div class="card" id="buckets-card">
+      <div class="spread wrap" style="margin-bottom:10px">
+        <h3>By bucket</h3>
+        <span class="small dim">tap a bucket to drill it alone</span>
+      </div>
+      <div class="buckets" id="buckets"></div>
+    </div>
+    <div class="board-area" id="drill-area">
+      <div>
+        <div class="board-holder" id="board"></div>
+        <div class="row small dim" style="margin-top:10px" id="where"></div>
+      </div>
+      <div>
+        <div class="puzzle-q" style="margin-bottom:10px" id="question">Find the better move.</div>
+        <div id="feedback"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="show">Show me</button>
+          <button class="btn primary" id="next">Next</button>
+        </div>
+        <p class="small dim" style="margin-top:14px">Every puzzle is a position from his own games where he blundered. A miss puts it back in the queue; a clean answer pushes its due date out.</p>
+      </div>
+    </div>
+    <div id="drill-done" style="display:none"></div>
+    </div>
+  `;
+
+  renderPanel();
+  renderPuzzle();
 }
 
 window.addEventListener('hashchange', route);

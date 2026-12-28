@@ -33,8 +33,9 @@ npm run setup     # downloads the official Stockfish 19 build, about 80 MB, once
    Each move gets an evaluation before and after, and a grade.
 3. **Report.** Accuracy per game and overall, blunders and mistakes by phase, results by
    colour, by opponent strength and by opening, mistake patterns, endgame outcomes.
-4. **Train.** Every blunder becomes a puzzle from the position just before it. Find the
-   better move, then see the engine's line.
+4. **Drill.** Every blunder becomes a puzzle from the position just before it, filed under
+   the kind of error it was. The drill serves the buckets he is still missing, and the ones
+   he is clean in fade out of the way.
 
 ## How the grades work
 
@@ -55,6 +56,33 @@ itself, these numbers land within about four points of chess.com's own.
 
 Phases: opening is the first ten moves, endgame starts when the pieces left on the board
 are worth 13 points or less, middlegame is everything else.
+
+## The drill
+
+![the drill](docs/screenshot-drill.png)
+
+Each blunder is already tagged in the report (a missed capture, a piece left hanging, a
+pawn dropped, a mate walked into, and so on). The drill folds those tags into five buckets
+and never runs the engine again for it:
+
+| bucket | what put the puzzle there |
+| --- | --- |
+| missed capture | the engine's move took something and his did not |
+| hanging piece | his piece was taken next move and nothing defended it |
+| dropped material | a pawn or an exchange went for nothing |
+| king safety | the reply was mate or the line ended in mate |
+| positional slip | none of the above: the move just lost ground |
+
+A puzzle with more than one tag takes the first one in that list, so a mate is never filed
+as a loose pawn. Each puzzle carries a due date and a weight. A clean answer pushes the due
+date out (a day, then three, then a week, then longer) and lowers the weight; a miss makes
+it due again straight away and raises the weight, so the bucket he keeps missing leads the
+next session. Nothing here is a library, just two numbers per puzzle.
+
+Progress lives in `data/drill.json`, next to the other data files. It is gitignored: it is
+his own progress, not something to publish. Delete the file to start the drill from
+scratch. The panel on the drill screen shows the success rate per bucket and what is due
+(it sits under the board on a phone); tapping a bucket drills that one alone.
 
 ## The engine
 
@@ -84,6 +112,7 @@ node fetch-games.mjs [username]      # pull the history into data/games.json
 node analyze.mjs                     # grade everything, resumable
 node analyze.mjs --depth 18          # deeper first pass
 node pdf/build.mjs                   # rebuild the PDF case study from the analysis
+npm test                             # the drill tests: buckets, due dates, the queue
 ```
 
 `analyze.mjs` is safe to stop and re-run: it continues where it left off and never
@@ -96,6 +125,7 @@ data/games.json      every game pulled from chess.com
 data/evals.json      raw engine output per position (the expensive part, gitignored)
 data/analysis.json   graded moves, per game
 data/report.json     the aggregate numbers
+data/drill.json      drill progress: attempts, due dates, weights (gitignored)
 pdf/case-study.pdf   the written case study, generated from the above
 ```
 
@@ -110,9 +140,11 @@ lib/grade.mjs        win probability, accuracy, grading rules
 lib/evaluate.mjs     the two analysis passes, resumable
 lib/grade-games.mjs  raw evals to graded moves
 lib/report.mjs       the aggregate report
+lib/drill.mjs        error buckets, due dates, the drill queue
 lib/board.mjs        SVG board renderer
 public/              the app
 pdf/build.mjs        the case study generator
+test/                node's own test runner, no dependencies
 ```
 
 ## Licence

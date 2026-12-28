@@ -1,6 +1,7 @@
 node_modules/
 data/cache/
 data/evals.json
+data/drill.json
 *.log
 .DS_Store
 pdf/case-study.html
