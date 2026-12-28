@@ -84,6 +84,20 @@ his own progress, not something to publish. Delete the file to start the drill f
 scratch. The panel on the drill screen shows the success rate per bucket and what is due
 (it sits under the board on a phone); tapping a bucket drills that one alone.
 
+## The move explainer
+
+Every move on the review screen, and every drill answer, comes with one sentence: what the
+move he played did and what it cost, and what the engine would have played instead.
+
+> h3 pushes the pawn to h3 and he gets mated. Instead, Qh3+ checks the king; after Kf2 the
+> queen checks on h2 and mate in 3.
+
+It is built from the grade the report already made and the line the engine already gave:
+the material on the board, what the reply takes, whether anything defends it, checks and
+mate distance, and the first few plies of the principal variation in words. There is no
+model, no key and no network call in it, so it reads the same offline on the bundled
+engine. When a position gives nothing to say, the sentence says less rather than guessing.
+
 ## The engine
 
 The app uses the strongest engine it can find, in this order:
@@ -141,6 +155,7 @@ lib/evaluate.mjs     the two analysis passes, resumable
 lib/grade-games.mjs  raw evals to graded moves
 lib/report.mjs       the aggregate report
 lib/drill.mjs        error buckets, due dates, the drill queue
+lib/explain.mjs      a move and its line as one sentence
 lib/board.mjs        SVG board renderer
 public/              the app
 pdf/build.mjs        the case study generator

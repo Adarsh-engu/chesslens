@@ -1,5 +1,6 @@
 import { Chess } from '/vendor/chess.js';
 import { boardSvg, loadPieces } from '/board.js';
+import { explainMove, explainBest } from '/lib/explain.mjs';
 
 const view = document.getElementById('view');
 const state = { profile: null, analysis: null };
@@ -242,6 +243,7 @@ function showGame(id) {
         <div class="head"><span class="small dim">moves</span><span class="small dim" id="evaltext"></span></div>
         <div class="movelist" id="movelist"></div>
         <div style="padding:10px 12px;border-top:1px solid var(--line)">
+          <div class="explain" id="explain"></div>
           <div class="grid g2" style="gap:8px">
             <div><div class="k small dim">accuracy</div><div style="font-size:18px;font-weight:600">${fmt(g.accuracy)}</div></div>
             <div><div class="k small dim">his errors</div><div style="font-size:18px;font-weight:600">${g.counts.blunder} blunders</div></div>
@@ -265,6 +267,10 @@ function showGame(id) {
     const whitePct = last ? Math.max(2, Math.min(98, 50 + last.evalWhite / 20)) : 50;
     document.getElementById('evalfill').style.height = `${whitePct}%`;
     document.getElementById('evaltext').textContent = last ? `${last.san} · ${evalText(last.evalWhite)}` : 'start';
+    const told = last ? explainMove(last) : null;
+    document.getElementById('explain').innerHTML = told
+      ? `<div class="k small dim">move ${last.moveNumber} · ${esc(last.label)}</div><div>${esc(told.text)}</div>`
+      : '';
     document.querySelectorAll('.mv').forEach((el) => el.classList.toggle('on', Number(el.dataset.ply) === ply));
     const on = document.querySelector('.mv.on');
     const list = document.getElementById('movelist');
@@ -467,9 +473,14 @@ function renderPuzzle() {
     const alt = (p.lines || []).map((l) => l.uci);
     const ok = uci === best || alt.slice(0, 3).includes(uci);
     const line = (p.lines || [])[0];
+    const told = ok ? explainBest(p) || explainMove(p)?.played : explainMove(p)?.text;
+    document.getElementById('question').textContent = ok ? 'That is the move.' : 'Not the one.';
+    document.getElementById('explainsum').innerHTML = told
+      ? `<div class="explain${ok ? ' ok' : ''}">${esc(told)}</div>`
+      : '';
     if (ok) {
       session.right++;
-      fb.innerHTML = `<div class="feedback ok"><b>That is the move.</b><div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
+      fb.innerHTML = `<div class="feedback ok"><span class="small dim">the engine's line</span> <span class="mono">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</span></div>`;
     } else {
       session.wrong++;
       if (!session.again.has(p.id)) {
@@ -477,7 +488,7 @@ function renderPuzzle() {
         session.ids.push(p.id); // it comes back before the session ends
         if (where) where.innerHTML = whereLine();
       }
-      fb.innerHTML = `<div class="feedback no"><b>Not the one.</b> Engine played <span class="mono">${esc(p.best?.san || '')}</span>.
+      fb.innerHTML = `<div class="feedback no"><span class="small dim">the engine played</span> <span class="mono">${esc(p.best?.san || '')}</span>
         <div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
     }
     chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
@@ -500,7 +511,10 @@ function renderPuzzle() {
       if (where) where.innerHTML = whereLine();
     }
     const line = (p.lines || [])[0];
-    fb.innerHTML = `<div class="feedback"><b>${esc(p.best?.san || '')}</b> was the move.
+    document.getElementById('question').textContent = 'Not the one.';
+    const told = explainMove(p)?.text;
+    document.getElementById('explainsum').innerHTML = told ? `<div class="explain">${esc(told)}</div>` : '';
+    fb.innerHTML = `<div class="feedback"><span class="small dim">the engine played</span> <span class="mono">${esc(p.best?.san || '')}</span>
       <div class="small dim" style="margin-top:4px">${esc(line?.pvSan?.slice(0, 6).join(' ') || '')}</div></div>`;
     draw(p.best ? [p.best.uci.slice(0, 2), p.best.uci.slice(2, 4)] : []);
     renderPanel();
@@ -556,6 +570,7 @@ async function showTrainer() {
       </div>
       <div>
         <div class="puzzle-q" style="margin-bottom:10px" id="question">Find the better move.</div>
+        <div id="explainsum"></div>
         <div id="feedback"></div>
         <div class="row" style="margin-top:12px">
           <button class="btn" id="show">Show me</button>

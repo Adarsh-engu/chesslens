@@ -201,6 +201,8 @@ const server = createServer(async (req, res) => {
   if (path.startsWith('/data/')) return sendFile(res, safeJoin(dataDir, path.slice(6)));
   if (path.startsWith('/pieces/')) return sendFile(res, join(publicDir, path.slice(1)));
   if (path.startsWith('/vendor/')) return sendFile(res, safeJoin(join(root, 'vendor'), path.slice(8)));
+  // the app and the node side share lib/ so the move explainer is one file
+  if (path.startsWith('/lib/')) return sendFile(res, safeJoin(join(root, 'lib'), path.slice(5)));
   if (path === '/' || path === '') return sendFile(res, join(publicDir, 'index.html'));
   return sendFile(res, safeJoin(publicDir, path.slice(1)));
 });
