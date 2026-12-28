@@ -1,62 +1,63 @@
 # chess report: adarsh7147
 
-35 games, 2021-05-25 to 2026-12-27, 983 of his moves graded with Stockfish 19 at depth 14 (deep check at 20).
+44 games, 2021-05-25 to 2026-12-28, 1198 of his moves graded with Stockfish 19 at depth 14 (deep check at 20).
 
-Record 22-12-1, mean accuracy 78.8, 66 blunders, 56 mistakes, 85 inaccuracies.
+Record 26-16-2, mean accuracy 79.7, 73 blunders, 62 mistakes, 98 inaccuracies.
 
 ## By phase
 | phase | moves | accuracy | blunders | per 100 |
 |---|---|---|---|---|
-| opening | 320 | 78.1 | 14 | 4.4 |
-| middlegame | 566 | 72.8 | 50 | 8.8 |
-| endgame | 97 | 82.4 | 2 | 2.1 |
+| opening | 380 | 78.7 | 16 | 4.2 |
+| middlegame | 682 | 73.4 | 54 | 7.9 |
+| endgame | 136 | 81.5 | 3 | 2.2 |
 
 ## By colour
-- white: 18 games, 15-3-0, accuracy 88.2, 27 blunders
-- black: 14 games, 6-7-1, accuracy 84.9, 39 blunders
+- white: 22 games, 17-5-0, accuracy 88.9, 30 blunders
+- black: 16 games, 7-7-2, accuracy 85.7, 43 blunders
 
 ## By opponent strength
-- opponent rated above him: 11 games, 1-9-1, accuracy 71.4, blunders per 100 moves 10.7
-- opponent rated at or below him: 21 games, 20-1-0, accuracy 82.7, blunders per 100 moves 4.8
+- opponent rated above him: 12 games, 2-9-1, accuracy 73, blunders per 100 moves 9.2
+- opponent rated at or below him: 26 games, 22-3-1, accuracy 82.7, blunders per 100 moves 4.7
 
 ## Openings as white
 | opening | games | record | score% | accuracy | first error |
 |---|---|---|---|---|---|
-| Three Knights | 4 | 4-0-0 | 100 | 81.7 | 5.5 |
+| Three Knights | 5 | 5-0-0 | 100 | 83.4 | 5.2 |
 | Owens Defense | 3 | 3-0-0 | 100 | 84.5 | 6.3 |
-| Four Knights* | 2 | 2-0-0 | 100 | 80.5 | 6 |
+| Four Knights | 3 | 2-1-0 | 66.7 | 84.8 | 7.5 |
+| Nimzowitsch Defense* | 2 | 1-1-0 | 50 | 74.6 | 2.5 |
 | Van Geet* | 2 | 0-2-0 | 0 | 63.3 | 3.5 |
-| Nimzowitsch Defense* | 1 | 1-0-0 | 100 | 86.4 | 3 |
 | Alekhines Defense* | 1 | 1-0-0 | 100 | 78.2 | 3 |
 | Petrovs Defense* | 1 | 1-0-0 | 100 | 99.4 | - |
 | Pirc Defense* | 1 | 1-0-0 | 100 | 69.5 | 4 |
 | Kings Pawn* | 1 | 1-0-0 | 100 | 94.4 | 4 |
 | French Defense* | 1 | 1-0-0 | 100 | 93.3 | 2 |
+| Caro Kann* | 1 | 1-0-0 | 100 | 97.4 | - |
 | Sicilian Defense* | 1 | 0-1-0 | 0 | 74 | 8 |
 
 ## Openings as black
 | opening | games | record | score% | accuracy | first error |
 |---|---|---|---|---|---|
-| Sicilian Defense | 3 | 2-1-0 | 66.7 | 72.5 | 5 |
+| Sicilian Defense | 4 | 2-1-1 | 62.5 | 72.5 | 4.5 |
 | Closed Sicilian | 3 | 0-2-1 | 16.7 | 75.7 | 7 |
 | Queens Pawn* | 2 | 2-0-0 | 100 | 87.9 | 6.5 |
 | Kings Pawn* | 2 | 1-1-0 | 50 | 79.3 | 4 |
+| Giuoco Piano* | 2 | 1-1-0 | 50 | 73.3 | 7 |
 | Queens Gambit* | 2 | 1-1-0 | 50 | 76.8 | 5 |
-| Giuoco Piano* | 1 | 0-1-0 | 0 | 58.6 | - |
 | Colle System* | 1 | 0-1-0 | 0 | 68.5 | 5 |
 
 `*` fewer than three games.
 
 ## Mistake patterns
-- positional slip: 135
-- missed a capture: 26
-- dropped a pawn: 22
-- hanging piece: 20
+- positional slip: 155
+- missed a capture: 29
+- dropped a pawn: 23
+- hanging piece: 22
 - lost an exchange or piece to a tactic: 5
 - walked into mate: 4
 
 ## Endgames
-- reached: 9, winning at entry: 6, converted: 3, thrown: 3, saved from losing: 2
+- reached: 12, winning at entry: 8, converted: 4, thrown: 4, saved from losing: 3
 
 ## Worst moves
 - 2026-12-27 move 26 Rxd3 (walked into mate), engine wanted Bxg4, eval 9920 -> -9970
